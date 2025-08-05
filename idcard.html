@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQI Student ID Card</title>
+  <link rel="stylesheet" href="idcard.css">
+</head>
+<body>
+
+  <div class="carousel-wrapper">
+    <div class="arrow left" onclick="prevCard()">&#10094;</div>
+
+    <div class="card">
+      <img src="sqi.png" class="logo" alt="Logo">
+
+      <div class="title">
+        SQI COLLEGE OF ICT<br>IBADAN
+      </div>
+      <div class="badge">STUDENT</div>
+      <br>
+      <img src="" alt="Student Photo" id="student-photo">
+      <div class="name" id="student-name"></div>
+      <div class="course" id="student-course"></div>
+      <div class="student-id" id="student-id"></div>
+    </div>
+
+    <div class="arrow right" onclick="nextCard()">&#10095;</div>
+  </div>
+
+  <script>
+    let students = [
+      {
+        name: "Ademola Lookman",
+        course: "Python",
+        id: "24089",
+        img: "student.png"
+      },
+      {
+        name: "Mikel Obi",
+        course: "Web Development",
+        id: "24090",
+        img: "mikel.png"
+      },
+      {
+        name: "Oladeji Oluwafunmilayo",
+        course: "Data Science",
+        id: "24091",
+        img: "funmilayo.png"
+      },
+      {
+        name: "Usman Abdulmalik",
+        course: "Product Management",
+        id: "24092",
+        img: "funmilayo.png"
+      }
+    ];
+
+    let i = 0;
+
+    function updateCard() {
+      let student = students[i];
+      document.getElementById("student-photo").src = student.img;
+      document.getElementById("student-name").innerHTML = student.name;
+      document.getElementById("student-course").innerHTML = student.course;
+      document.getElementById("student-id").innerHTML = `Student ID: <strong>${student.id}</strong>`;
+    }
+
+    function nextCard() {
+      i = (i + 1) % students.length;
+      updateCard();
+    }
+
+    function prevCard() {
+      i = (i - 1 + students.length) % students.length;
+      updateCard();
+    }
+    updateCard();
+  </script>
+
+</body>
+</html>
